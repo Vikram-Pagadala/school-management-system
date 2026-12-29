@@ -25,3 +25,14 @@ No secure sign-in, database, real student, attendance, or financial records, par
 ## Contribute
 
 Share ideas in [GitHub Discussions](https://github.com/Vikram-Pagadala/school-management-system/discussions). Read CONTRIBUTING.md before a focused pull request. MIT.
+
+## Staff & payroll
+
+Open the sample workspace and choose **Staff & payroll** near the top of the workspace.
+
+1. **Employees:** add or edit sample staff labels, roles, and hourly rates (integer paise).
+2. **Leave:** request inclusive dates, then approve or decline. Resolve conflicting shifts before approval.
+3. **Shifts:** select an employee, date and same-day start/end; overlapping shifts and approved leave are rejected.
+4. **Payroll:** choose a date range and calculate illustrative gross pay from scheduled minutes and the current sample hourly rate, rounded per employee. This is not attendance verification, statutory payroll, a payslip, a shared HR database, or an actual payment.
+
+The workforce area is browser-local and separate from other record models, including existing staff or payroll records. Use fictional labels and amounts; do not enter real employee information. Reset only workforce sample records from the staff workspace. For a dedicated payroll workflow, explore [PayLedger](https://vikram-pagadala.github.io/payroll-management-system/). Send feature ideas through this project's GitHub Discussions.
