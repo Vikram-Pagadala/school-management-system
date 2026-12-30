@@ -55,3 +55,6 @@ test('mounted dialog supports create, leave, shift, payroll calculations and clo
 test('stored normalized IDs cannot silently replace records',()=>{const s=seed();s.employees.push({...s.employees[0],id:' E-01 '});assert.throws(()=>validateStored(s),/already exists/);});
 test('normalized leave or shift identifiers cannot duplicate existing ones',()=>{const s=seed();assert.throws(()=>addLeave(s,{...leave,id:' L-01 '}),/already exists/);assert.throws(()=>addShift(s,{...shift,id:' S-01 '}),/already exists/);});
 test('declined overlapping leave survives reload and preserves decision history',()=>{let s=addLeave(seed(),leave);s=decideLeave(s,leave.id,'Declined');s=addLeave(s,{...leave,id:'L-next'});assert.deepEqual(validateStored(JSON.parse(JSON.stringify(s))),s);});
+
+// Shared motion and public-access contract regression tests.
+import './motion.test.cjs';

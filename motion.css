@@ -1,0 +1,87 @@
+/* Shared interaction language: short, purposeful feedback. No scroll-jacking. */
+:root {
+  --motion-fast: 160ms;
+  --motion-standard: 230ms;
+  --motion-ease: cubic-bezier(.2,.75,.25,1);
+  --motion-feedback-ink: currentColor;
+}
+:where(button, [role="button"], .button, a.primary, a.ws-primary, summary) {
+  transition-property: background-color, color, border-color, box-shadow, opacity, scale, translate;
+  transition-duration: var(--motion-fast);
+  transition-timing-function: var(--motion-ease);
+}
+:where(button, [role="button"], .button, a.primary, a.ws-primary, summary):not(:disabled):not([aria-disabled="true"]):active {
+  scale: .975;
+}
+:where(button, [role="button"], a):focus-visible {
+  outline-offset: 3px;
+}
+:where(details) > summary { cursor: pointer; }
+:where(details[open]) > summary { color: var(--motion-feedback-ink); }
+:where(details[open]) > summary + * { animation: motion-appear var(--motion-standard) var(--motion-ease); }
+:where(#workspace-home, #workspace-login, #welcome, #entry, #access, .hero) h1 {
+  text-wrap: balance;
+  letter-spacing: -.035em;
+}
+:where(#workspace-home, #workspace-login, #welcome, #entry, #access, #access-home, .hero) h1 {
+  animation: motion-headline 320ms var(--motion-ease) both;
+}
+[data-motion-feedback="info"]:not([hidden]):not(:empty),
+[data-motion-feedback="success"]:not([hidden]):not(:empty) {
+  animation: motion-slide var(--motion-standard) var(--motion-ease) both;
+}
+[data-motion-feedback="error"]:not([hidden]):not(:empty) {
+  animation: motion-shake 220ms var(--motion-ease) both;
+}
+[data-motion-feedback="success"]:not([hidden]):not(:empty)::before {
+  content: "";
+  display: inline-block;
+  width: .55em;
+  height: .95em;
+  margin-inline-end: .65em;
+  border: solid currentColor;
+  border-width: 0 .16em .16em 0;
+  transform: translateY(-.1em) rotate(45deg);
+  transform-origin: 60% 70%;
+  clip-path: inset(100% 0 0 0);
+  animation: motion-check 260ms var(--motion-ease) 45ms both;
+}
+[data-motion-feedback="success"][data-motion-phase="b"]:not([hidden]):not(:empty)::before {
+  animation-name: motion-check-repeat;
+}
+[data-motion-feedback="info"][data-motion-phase="b"], [data-motion-feedback="success"][data-motion-phase="b"] { animation-name: motion-slide-repeat; }
+[data-motion-feedback="error"][data-motion-phase="b"] { animation-name: motion-shake-repeat; }
+[data-motion-copied="true"] { animation: motion-press-feedback var(--motion-standard) var(--motion-ease); }
+@keyframes motion-headline { from { opacity: .7; translate: 0 7px; } to { opacity: 1; translate: 0 0; } }
+@keyframes motion-appear { from { opacity: .7; translate: 0 -3px; } to { opacity: 1; translate: 0 0; } }
+@keyframes motion-slide { from { opacity: .75; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
+@keyframes motion-slide-repeat { from { opacity: .75; translate: 0 5px; } to { opacity: 1; translate: 0 0; } }
+@keyframes motion-shake { 0%,100% { translate: 0 0; } 25% { translate: -3px 0; } 65% { translate: 3px 0; } }
+@keyframes motion-shake-repeat { 0%,100% { translate: 0 0; } 25% { translate: -3px 0; } 65% { translate: 3px 0; } }
+@keyframes motion-check { from { clip-path: inset(100% 0 0 0); opacity: 0; } to { clip-path: inset(0); opacity: 1; } }
+@keyframes motion-check-repeat { from { clip-path: inset(100% 0 0 0); opacity: 0; } to { clip-path: inset(0); opacity: 1; } }
+@keyframes motion-press-feedback { 0%,100% { scale: 1; } 45% { scale: .97; } }
+@media (prefers-reduced-motion: reduce) {
+  :where(button, [role="button"], .button, a.primary, a.ws-primary, summary),
+  :where(details[open]) > summary + *,
+  :where(#workspace-home, #workspace-login, #welcome, #entry, #access, #access-home, .hero) h1,
+  [data-motion-feedback], [data-motion-feedback]::before, [data-motion-copied],
+  [data-motion-observed] {
+    animation: none !important;
+    transition: none !important;
+    translate: none !important;
+    scale: none !important;
+  }
+  [data-motion-feedback="success"]::before { clip-path: inset(0) !important; }
+  html { scroll-behavior: auto !important; }
+}
+
+.motion-sample-login { display:grid; gap:12px; width:100%; max-width:390px; margin:16px 0; text-align:left; }
+.motion-sample-login label { display:grid; gap:6px; font-weight:600; }
+.motion-sample-login input, .motion-sample-login button { min-height:44px; width:100%; max-width:100%; box-sizing:border-box; }
+.motion-sample-login input { padding:10px 12px; border-radius:10px; border:1px solid color-mix(in srgb,currentColor 25%,transparent); background:transparent; color:inherit; font:inherit; }
+.motion-account { display:grid; gap:8px; padding:12px; border:1px solid color-mix(in srgb,currentColor 18%,transparent); border-radius:12px; }
+.motion-account code { overflow-wrap:anywhere; }
+.motion-sample-error { color:#a62626; margin:0; }
+html[data-theme="dark"] .motion-sample-error { color:#ffadad; }
+@media(prefers-color-scheme:dark){html[data-theme="system"] .motion-sample-error{color:#ffadad;}}
