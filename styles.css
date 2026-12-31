@@ -109,3 +109,6 @@ main :is(.track div,.bar span){background:var(--accent)}
 main :is(.px-actions button,.px-filters button,.px-filters input,.px-filters select,.button-row button,.toolbar button,.actions button),.apple-bar button,:is(.ws-home-login,.entry-grid,.access,.portfolio-access-panel) :is(input,button,select){border-radius:12px}
 main .px-actions button:hover,main .px-filters button:hover{filter:brightness(.96)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
+
+/* Route the host color system through independently scoped workforce modules. */
+html body :is(.wf-dialog,.wf-launch,.wf-mount){--wf-bg:var(--bg)!important;--wf-surface:var(--surface)!important;--wf-text:var(--text)!important;--wf-muted:var(--muted)!important;--wf-line:var(--line)!important;--wf-accent:var(--accent)!important;--wf-on-accent:var(--portfolio-accent-text)!important;--wf-focus:var(--accent)!important}
