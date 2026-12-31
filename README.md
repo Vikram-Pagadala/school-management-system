@@ -1,6 +1,6 @@
 # Bellgrove · School Management System
 
-Organize a school day from one browser-local workspace. [Open Bellgrove](https://vikram-pagadala.github.io/school-management-system/) and choose **Open sample workspace** (public sample account: admin@bellgrove.com). No password or server authentication is used.
+Organize a school day from one browser-local workspace. [Open Bellgrove](https://vikram-pagadala.github.io/school-management-system/) and select **Fill account details**, then **Open sample workspace**. Public sample account: `admin@bellgrove.com` / `Admin#9999`; this local entry screen does not use secure server authentication.
 
 - Dashboard: enrollment, today's attendance, pending and collected fees, upcoming meetings.
 - Student directory: synthetic student IDs, aliases, class and status; referential checks.
