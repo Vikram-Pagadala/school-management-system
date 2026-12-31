@@ -40,3 +40,72 @@ body:has(:is(#coach,#guide.guide,#tour):not([hidden])) main{padding-bottom:calc(
 #table-wrap td button{white-space:normal}
 @media(max-width:800px){.sidebar nav{max-width:100%}.top>.brand{max-width:100%}.top-actions{width:100%}}
 @media(max-width:600px){.record-card{margin-block:12px;padding:12px}.record-line strong{min-width:0;max-width:56%}}
+
+
+/* Bellgrove: Dentora-inspired environmental palette and component hierarchy. */
+:root{--portfolio-gradient:radial-gradient(circle at 112% 100%,transparent 0 125px,#ffffff0c 126px 165px,transparent 166px),linear-gradient(145deg,#193c66,#257a8c);--portfolio-accent-text:#fff;--portfolio-calm-shadow:0 12px 34px #173c3a12;--portfolio-radius:20px}
+:root[data-theme=dark]{--portfolio-accent-text:#142321;--portfolio-calm-shadow:0 12px 38px #0004}
+@media(prefers-color-scheme:dark){:root[data-theme=system]{--portfolio-accent-text:#142321;--portfolio-calm-shadow:0 12px 38px #0004}}
+body{line-height:1.5}
+main :is(h1,h2,h3){letter-spacing:-.025em}
+main h1{font-size:clamp(1.8rem,3.4vw,2.8rem);line-height:1.12}
+main h2{line-height:1.22;font-size:clamp(1.2rem,1.8vw,1.5rem)}
+main :is(.hero,.welcome-hero,.hero-banner){background:var(--portfolio-gradient)!important;color:#fff!important;border:0;border-radius:24px;padding:clamp(22px,3.6vw,42px);box-shadow:none;margin-bottom:20px;min-height:168px}
+main :is(.hero,.welcome-hero,.hero-banner) :is(h1,h2,h3,p,small,.kicker,.eyebrow,.welcome-kicker){color:#f7fffb!important}
+main :is(.hero,.welcome-hero,.hero-banner) :is(h1,h2){max-width:24ch;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.12}
+main :is(.hero,.welcome-hero,.hero-banner) img{max-width:100%;height:auto;object-fit:contain}
+main :is(.metric,.stat){min-height:124px;padding:20px;border-radius:20px;border-width:1px;box-shadow:var(--portfolio-calm-shadow);min-width:0}
+main :is(.metric,.stat) :is(strong,b,.metric-value){font-size:clamp(1.55rem,2.5vw,2.05rem);line-height:1.2;letter-spacing:-.035em;overflow-wrap:anywhere}
+main :is(.metric,.stat) :is(.metric-label,.metric-note,small){font-size:12px;line-height:1.45}
+main :is(.metrics,.grid4,.stats,.overview-charts,.dashboard-charts){gap:14px}
+main :is(.card,.panel,.metric,.stat,.record,.record-card,.overview-chart,.dashboard-chart,.visual-dashboard,.px-report){border-radius:var(--portfolio-radius);box-shadow:var(--portfolio-calm-shadow);min-width:0;max-width:100%}
+main :is(.sectionhead,.section-head,.section-title,.panel-head,.header,.page-head){gap:12px;min-width:0;flex-wrap:wrap}
+main :is(.sectionhead,.section-head,.section-title,.panel-head,.header,.page-head)>*{min-width:0}
+main :is(.px-actions,.px-filters,.actions,.button-row,.toolbar){gap:9px;min-width:0;flex-wrap:wrap}
+main :is(.px-actions,.px-filters,.actions,.button-row,.toolbar)>*{min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+main :is(.badge,.pill,.ws-status-pill){border-radius:999px;line-height:1.4;padding:5px 9px;white-space:normal;overflow-wrap:anywhere}
+main :is(.workflow,.workflow-grid a,.workflows a,.ws-stepbar a){border-radius:14px;line-height:1.4}
+main :is(.table-wrap,.table-card,.scroll,.px-table-wrap){max-width:100%;min-width:0}
+main :is(.table-wrap,.table-card,.scroll,.px-table-wrap) td{line-height:1.45;overflow-wrap:anywhere}
+main :is(.table-wrap,.table-card,.scroll,.px-table-wrap) td button{min-height:44px;white-space:normal;max-width:100%;line-height:1.35}
+main .px-report :is(.px-actions button,.px-filters button){min-height:44px;font-weight:650}
+main .px-summary div{border-radius:14px}
+dialog[open]:not(.apple-detail){border-radius:20px;max-height:calc(100dvh - 24px)}
+.wf-dialog .wf-tabs button{white-space:normal;min-width:0;line-height:1.4}
+@media(max-width:767px){main :is(.hero,.welcome-hero,.hero-banner){min-height:0;padding:22px;border-radius:20px;gap:14px}main :is(.hero,.welcome-hero,.hero-banner) :is(h1,h2){font-size:clamp(1.65rem,7vw,2.3rem)}main :is(.metric,.stat){min-height:104px;padding:15px}main :is(.metrics,.grid4,.stats,.overview-charts,.dashboard-charts){gap:10px}main :is(.card,.panel,.record,.record-card,.px-report){border-radius:16px}main .px-actions button{font-size:13px}main :is(.sectionhead,.section-head,.section-title,.panel-head,.header,.page-head)>*{max-width:100%}}
+@media print{body.px-printing .px-print-root{color:#111!important;background:#fff!important}}
+
+:root,:root[data-theme=light],:root[data-theme=system]{--bg:#f1f6fa;--surface:#ffffff;--text:#19354d;--muted:#526d85;--accent:#285b96;--tint:#e3eefb;--line:#d5e2ef;--portfolio-gradient:radial-gradient(circle at 112% 100%,transparent 0 125px,#ffffff0c 126px 165px,transparent 166px),linear-gradient(145deg,#193c66,#257a8c)}
+:root[data-theme=dark]{--bg:#111e2b;--surface:#1e344b;--text:#f0f6ff;--muted:#b2c9e0;--accent:#90caff;--tint:#294b70;--line:#3e5971}
+@media(prefers-color-scheme:dark){:root[data-theme=system]{--bg:#111e2b;--surface:#1e344b;--text:#f0f6ff;--muted:#b2c9e0;--accent:#90caff;--tint:#294b70;--line:#3e5971}}
+
+:root{--ux-edge:var(--line);--ux-lift:var(--portfolio-calm-shadow);--shadow:var(--portfolio-calm-shadow);--apple-surface:var(--surface);--apple-ink:var(--text);--apple-muted:var(--muted);--apple-border:var(--line);--apple-accent:var(--accent)}
+:root[data-theme=dark]{--ux-edge:var(--line);--ux-lift:var(--portfolio-calm-shadow);--shadow:var(--portfolio-calm-shadow)}
+html body :is(.wf-dialog,.wf-launch,.wf-mount){--wf-bg:var(--bg);--wf-surface:var(--surface);--wf-text:var(--text);--wf-muted:var(--muted);--wf-line:var(--line);--wf-accent:var(--accent);--wf-on-accent:var(--portfolio-accent-text);--wf-focus:var(--accent)}
+:is(main,.entry,.access,.welcome-card) button.primary{background:var(--accent)!important;color:var(--portfolio-accent-text)!important;border-color:transparent!important}
+main .hero button.primary{background:#fff!important;color:#15364b!important}
+main :is(.card,.panel,.metric,.record,.record-card,.px-report){background:var(--surface);color:var(--text);border-color:var(--line)}
+main :is(.track,.bar,.px-summary div){background:var(--tint)}
+main :is(.track div,.bar span){background:var(--accent)}
+:is(.top,header,.sidebar,.layout>nav,#side,.bottom){background:var(--surface);border-color:var(--line)}
+:is(.sidebar,.layout>nav,#side) button[aria-current=page]{background:var(--tint);color:var(--accent);font-weight:750;border-radius:11px}
+.motion-account{background:var(--surface);border-color:var(--line);border-radius:14px}
+.motion-account code{color:var(--muted)}
+.motion-account button{color:var(--accent);border-color:var(--line);background:var(--surface)}
+
+#entry.entry{max-width:1060px;min-height:100vh;display:grid;align-content:center;padding:clamp(12px,4vw,34px)}
+.entry-grid{gap:0;align-items:stretch;min-height:0;border:1px solid var(--line);border-radius:26px;overflow:hidden;box-shadow:var(--portfolio-calm-shadow)}
+.entry-grid>.portfolio-access-art{background:var(--portfolio-gradient);color:#fff;padding:clamp(28px,5vw,52px);min-width:0}
+.entry-grid>.portfolio-access-art :is(h1,p,small,strong){color:#f3f9ff}
+.entry-grid .portfolio-access-art .brand{margin-bottom:22px}.entry-grid .portfolio-access-art .brand small{color:#d6ebf9}
+.entry-grid h1{font-size:clamp(2rem,4vw,3rem);line-height:1.12;letter-spacing:-.04em;max-width:18ch;margin-bottom:18px}
+.entry-grid .portfolio-access-art ul{padding:0;list-style:none}.entry-grid .portfolio-access-art li{padding-block:12px;border-top:1px solid #ffffff30;font-weight:650}
+.entry-grid>.card{border:0;border-radius:0;padding:clamp(24px,4vw,48px);background:var(--surface);box-shadow:none}
+@media(max-width:800px){#entry.entry{min-height:auto;padding:12px}.entry-grid{grid-template-columns:minmax(0,1fr);border-radius:20px}.entry-grid>.portfolio-access-art,.entry-grid>.card{padding:22px}.entry-grid h1{font-size:clamp(1.8rem,8vw,2.4rem)}.entry-grid .portfolio-access-art li{padding-block:7px}.entry-grid .portfolio-access-art .brand{margin-bottom:15px}}
+
+.portfolio-access-art .brand{background:transparent!important;border:0;color:#f3f9ff}
+
+/* Tactile, unified controls, with deliberate keyboard focus preserved. */
+main :is(.px-actions button,.px-filters button,.px-filters input,.px-filters select,.button-row button,.toolbar button,.actions button),.apple-bar button,:is(.ws-home-login,.entry-grid,.access,.portfolio-access-panel) :is(input,button,select){border-radius:12px}
+main .px-actions button:hover,main .px-filters button:hover{filter:brightness(.96)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
